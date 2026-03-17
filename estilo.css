@@ -1,0 +1,264 @@
+/* =========================================
+   VARIÁVEIS DE TEMA (Estilo Fintech)
+   ========================================= */
+:root {
+    --primary-color: #820ad1; /* Roxo Nubank */
+    --primary-hover: #6506a6;
+    --bg-body: #f4f5f9;
+    --surface-color: #ffffff;
+    --text-dark: #111827;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --input-bg: #f9fafb;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.05);
+    --shadow-btn: 0 8px 16px rgba(130, 10, 209, 0.2);
+}
+
+/* =========================================
+   RESET E BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    /* Fundo sutilmente texturizado / gradiente radial */
+    background-image: radial-gradient(circle at top right, rgba(130, 10, 209, 0.08), transparent 400px),
+                      radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.05), transparent 400px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-dark);
+    padding: 20px;
+}
+
+/* =========================================
+   CONTAINER PRINCIPAL (O App)
+   ========================================= */
+.app-container {
+    background: var(--surface-color);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   CABEÇALHO
+   ========================================= */
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+header h1 span {
+    color: var(--primary-color);
+}
+
+header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+/* =========================================
+   INPUTS E FORMULÁRIOS
+   ========================================= */
+.input-group, .select-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    background-color: var(--input-bg);
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* Foco nos campos (Efeito Neon Roxo) */
+input:focus, select:focus {
+    background-color: var(--surface-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(130, 10, 209, 0.1);
+}
+
+input::placeholder {
+    color: #a1a1aa;
+}
+
+/* =========================================
+   GRUPO DE MOEDAS E BOTÃO INVERTER
+   ========================================= */
+.currencies-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.select-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.swap-btn {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    margin-top: 22px; /* Alinha com os inputs ignorando a altura do label */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    z-index: 2;
+}
+
+.swap-btn:hover {
+    background: var(--primary-color);
+    color: var(--surface-color);
+    border-color: var(--primary-color);
+    transform: rotate(180deg) scale(1.1);
+    box-shadow: var(--shadow-btn);
+}
+
+/* =========================================
+   FEEDBACK DE CARREGAMENTO
+   ========================================= */
+.loading {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   PAINEL DE RESULTADO (O Cérebro da App)
+   ========================================= */
+.result-group {
+    /* Gradiente premium escuro para o resultado */
+    background: linear-gradient(135deg, var(--primary-color) 0%, #5a0796 100%);
+    padding: 24px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.3s ease;
+}
+
+.result-group:hover {
+    transform: translateY(-2px);
+}
+
+.result-group p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.result-group h2 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    font-weight: 700;
+    word-break: break-word;
+    letter-spacing: -1px;
+}
+
+/* Mensagens de Erro */
+.error-msg {
+    font-size: 1.1rem !important;
+    color: #ff8a8a !important; /* Vermelho claro para contrastar no fundo roxo */
+    font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVIDADE (Smartphones menores)
+   ========================================= */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    
+    .currencies-group {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .select-group {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    .swap-btn {
+        margin-top: -20px;
+        margin-bottom: -5px;
+        transform: rotate(90deg); /* Faz a seta apontar pra cima e pra baixo no mobile */
+    }
+
+    .swap-btn:hover {
+        transform: rotate(270deg) scale(1.1);
+    }
+}

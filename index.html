@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio Fintech | Câmbio Global</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="app-container">
+        <header>
+            <h1>Câmbio <span>Global</span></h1>
+            <p>Taxas em tempo real para nômades digitais.</p>
+        </header>
+
+        <section class="converter-box">
+            <div class="input-group">
+                <label for="amount">Valor a converter</label>
+                <!-- Prevenção de erros embutida com min="0" -->
+                <input type="number" id="amount" placeholder="Ex: 100" min="0.01" step="0.01">
+            </div>
+
+            <div class="currencies-group">
+                <div class="select-group">
+                    <label for="from-currency">De (Origem)</label>
+                    <select id="from-currency">
+                        <option value="BRL">BRL - Real</option>
+                        <option value="USD">USD - Dólar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - Libra</option>
+                        <option value="JPY">JPY - Iene</option>
+                    </select>
+                </div>
+
+                <!-- Hacker Nível 1: Botão de Inversão -->
+                <button id="swap-btn" class="swap-btn" title="Inverter moedas">⇅</button>
+
+                <div class="select-group">
+                    <label for="to-currency">Para (Destino)</label>
+                    <select id="to-currency">
+                        <option value="BRL">BRL - Real</option>
+                        <option value="USD" selected>USD - Dólar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - Libra</option>
+                        <option value="JPY">JPY - Iene</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Feedback Visual / Carregamento -->
+            <div id="loading" class="loading hidden">Sincronizando com o mercado...</div>
+
+            <div class="result-group">
+                <p>Valor Convertido:</p>
+                <h2 id="result">R$ 0,00</h2>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
